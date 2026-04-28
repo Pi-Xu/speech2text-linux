@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech2text-linux"
+version = "0.1.0"
+description = "Ubuntu hotkey speech-to-text helper using Tencent Cloud ASR and DeepSeek."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "openai>=1.0.0",
+    "tencentcloud-sdk-python-common>=3.1.86",
+    "tencentcloud-sdk-python-asr>=3.1.68",
+]
+
+[project.scripts]
+s2t = "speech2text.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["speech2text*"]

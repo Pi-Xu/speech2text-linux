@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.codex
+
+# Runtime audio/text artifacts, in case S2T_CACHE_DIR points inside the project.
+recordings/
+logs/
+state.json
+last_result.json
+last_asr.txt
+history.jsonl
+*.wav
+*.mp3
+*.m4a
+*.flac

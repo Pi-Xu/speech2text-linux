@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$APP_DIR"
+
+if [ -f "$APP_DIR/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$APP_DIR/.env"
+  set +a
+fi
+
+if [ -x "$APP_DIR/.venv/bin/python" ]; then
+  exec "$APP_DIR/.venv/bin/python" -m speech2text.cli "$@"
+fi
+
+exec python3 -m speech2text.cli "$@"
