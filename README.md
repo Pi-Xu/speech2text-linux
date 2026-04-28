@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-A small Ubuntu 22.04 hotkey speech-to-text helper. Press one shortcut to start recording, press it again to stop recording and send the audio to Tencent Cloud ASR, then copy the transcript to the clipboard. You can then use DeepSeek to clean the transcript or generate brief and detailed summaries.
+A small Ubuntu 22.04 hotkey speech-to-text helper. Press one shortcut to start recording, press it again to stop recording and send the audio to Tencent Cloud ASR, then copy the transcript to the clipboard. You can then use DeepSeek to clean the transcript or organize it into brief and detailed versions.
 
 ## 1. Install
 
@@ -81,15 +81,15 @@ Ubuntu custom shortcuts usually need absolute paths. Run `pwd` in the project di
 | --- | --- |
 | Start/stop recording and ASR | `<project-dir>/scripts/s2t-shortcut record-toggle` |
 | Clean clipboard text | `<project-dir>/scripts/s2t-shortcut clean` |
-| Brief summary | `<project-dir>/scripts/s2t-shortcut summary --style brief` |
-| Detailed summary | `<project-dir>/scripts/s2t-shortcut summary --style detailed` |
+| Brief organized text | `<project-dir>/scripts/s2t-shortcut summary --style brief` |
+| Detailed organized text | `<project-dir>/scripts/s2t-shortcut summary --style detailed` |
 
 Suggested shortcuts:
 
 - `Ctrl+Alt+R`: recording toggle
 - `Ctrl+Alt+C`: clean text
-- `Ctrl+Alt+B`: brief summary
-- `Ctrl+Alt+D`: detailed summary
+- `Ctrl+Alt+B`: brief organized text
+- `Ctrl+Alt+D`: detailed organized text
 
 ## 5. Behavior and Limits
 

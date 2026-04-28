@@ -45,7 +45,7 @@ def build_parser():
     clean = subparsers.add_parser("clean", help="clean clipboard text with DeepSeek")
     clean.set_defaults(func=cmd_clean)
 
-    summary = subparsers.add_parser("summary", help="summarize clipboard text with DeepSeek")
+    summary = subparsers.add_parser("summary", help="organize clipboard text with DeepSeek")
     summary.add_argument("--style", choices=["brief", "detailed"], default="brief")
     summary.set_defaults(func=cmd_summary)
 
@@ -119,7 +119,7 @@ def cmd_summary(args):
     result = summarize_text(source, args.style)
     write_text(result)
     save_text_result("summary-" + args.style, source, result)
-    info(args.style.capitalize() + " summary copied to clipboard.")
+    info(args.style.capitalize() + " organized text copied to clipboard.")
     print(result)
     return 0
 

@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-Ubuntu 22.04 上的快捷键语音输入工具：按一次开始录音，再按一次停止录音并调用腾讯云 ASR，结果写入剪切板；之后可以用 DeepSeek 清理文本或生成简洁/详细总结。
+Ubuntu 22.04 上的快捷键语音输入工具：按一次开始录音，再按一次停止录音并调用腾讯云 ASR，结果写入剪切板；之后可以用 DeepSeek 清理文本，或整理成简洁/详细版本。
 
 ## 1. 安装
 
@@ -81,15 +81,15 @@ Ubuntu 自定义快捷键通常需要绝对路径。进入项目目录后可以�
 | --- | --- |
 | 开始/停止录音并 ASR | `<project-dir>/scripts/s2t-shortcut record-toggle` |
 | 清理剪切板文本 | `<project-dir>/scripts/s2t-shortcut clean` |
-| 简洁总结 | `<project-dir>/scripts/s2t-shortcut summary --style brief` |
-| 详细总结 | `<project-dir>/scripts/s2t-shortcut summary --style detailed` |
+| 简洁整理 | `<project-dir>/scripts/s2t-shortcut summary --style brief` |
+| 详细整理 | `<project-dir>/scripts/s2t-shortcut summary --style detailed` |
 
 建议快捷键：
 
 - `Ctrl+Alt+R`：录音开关
 - `Ctrl+Alt+C`：清理文本
-- `Ctrl+Alt+B`：简洁总结
-- `Ctrl+Alt+D`：详细总结
+- `Ctrl+Alt+B`：简洁整理
+- `Ctrl+Alt+D`：详细整理
 
 ## 5. 行为和限制
 
