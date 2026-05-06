@@ -77,13 +77,21 @@ def _finish_recording(state):
     time.sleep(0.2)
     audio_info = validate_for_sentence_asr(state.wav_path)
     text = recognize_wav(state.wav_path)
-    write_text(text)
     save_last_asr(text, state.wav_path)
-    message = "ASR copied to clipboard: %d chars, %.1fs, %.1f KB" % (
-        len(text),
-        audio_info.duration_seconds,
-        audio_info.size_bytes / 1024.0,
-    )
+    clipboard_warning = _try_write_text(text)
+    if clipboard_warning:
+        message = "ASR generated: %d chars, %.1fs, %.1f KB. Clipboard copy was not confirmed: %s" % (
+            len(text),
+            audio_info.duration_seconds,
+            audio_info.size_bytes / 1024.0,
+            clipboard_warning,
+        )
+    else:
+        message = "ASR copied to clipboard: %d chars, %.1fs, %.1f KB" % (
+            len(text),
+            audio_info.duration_seconds,
+            audio_info.size_bytes / 1024.0,
+        )
     info(message)
     print(text)
 
@@ -93,9 +101,12 @@ def cmd_transcribe_file(args):
     validate_for_sentence_asr(wav_path)
     text = recognize_wav(wav_path)
     if not args.no_copy:
-        write_text(text)
         save_last_asr(text, wav_path)
-        info("ASR copied to clipboard.")
+        clipboard_warning = _try_write_text(text)
+        if clipboard_warning:
+            info("ASR generated. Clipboard copy was not confirmed: " + clipboard_warning)
+        else:
+            info("ASR copied to clipboard.")
     print(text)
     return 0
 
@@ -104,10 +115,14 @@ def cmd_clean(args):
     source = read_text().strip()
     if not source:
         raise S2TError("Clipboard is empty.")
+    info("Sending clipboard text to DeepSeek for cleanup...")
     result = clean_text(source)
-    write_text(result)
     save_text_result("clean", source, result)
-    info("Cleaned text copied to clipboard.")
+    clipboard_warning = _try_write_text(result)
+    if clipboard_warning:
+        info("Cleaned text generated. Clipboard copy was not confirmed: " + clipboard_warning)
+    else:
+        info("Cleaned text copied to clipboard.")
     print(result)
     return 0
 
@@ -116,12 +131,27 @@ def cmd_summary(args):
     source = read_text().strip()
     if not source:
         raise S2TError("Clipboard is empty.")
+    info("Sending clipboard text to DeepSeek for " + args.style + " organization...")
     result = summarize_text(source, args.style)
-    write_text(result)
     save_text_result("summary-" + args.style, source, result)
-    info(args.style.capitalize() + " organized text copied to clipboard.")
+    clipboard_warning = _try_write_text(result)
+    if clipboard_warning:
+        info(
+            args.style.capitalize()
+            + " organized text generated. Clipboard copy was not confirmed: "
+            + clipboard_warning
+        )
+    else:
+        info(args.style.capitalize() + " organized text copied to clipboard.")
     print(result)
     return 0
+
+
+def _try_write_text(text):
+    try:
+        return write_text(text)
+    except S2TError as exc:
+        return str(exc)
 
 
 def cmd_status(args):
